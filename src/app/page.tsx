@@ -39,22 +39,19 @@ export default function Page() {
       <BlurFade className="mt-6" delay={BLUR_FADE_DELAY}>
       <div className="relative my-8">
       
-        <blockquote className="relative italic text-gray-700">
+        <blockquote className="relative text-gray-700">
           <p
-            className="text-xl text-gray-500 leading-relaxed"
+            className="text-xl text-gray-800 italic leading-relaxed"
           >
-            Twenty years from now you will be more disappointed by the things you
-            didn&apos;t do than by the ones you did do. So throw off the bowlines!
-            Sail away from safe harbor. Catch the trade winds in your sails.
+            To be interesting, be interested.
           </p>
 
           <footer className="mt-2 flex items-center gap-3">
             
             <cite
-              className="not-italic text-md text-gray-500 tracking-wide"
+              className="not-italic text-md text-gray-700 tracking-wide"
             >
-               - H. Jackson Brown Jr.,{" "}
-              <span className="italic font-bold">P.S. I Love You</span>
+               - Dale Carnegie
             </cite>
           </footer>
         </blockquote>
@@ -70,7 +67,9 @@ export default function Page() {
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <div className="mt-2 prose max-w-full text-pretty font-sans leading-relaxed  dark:prose-invert text-lg">
             I'm from St. Paul, <a className="text-emerald-700 hover:text-green-200" href="https://www.exploreminnesota.com/live/why-move-to-minnesota" target="_blank" 
-                rel="noopener noreferrer">MN</a>, and I'm studying CS + Applied Math in the School of Engineering at <a className="text-blue-400 hover:text-blue-200" href="https://tufts.edu/">Tufts</a>. 
+                rel="noopener noreferrer">MN</a>, and I'm studying Computer Science + Applied Math in the School of Engineering at <a className="text-blue-400 hover:text-blue-200" href="https://tufts.edu/">Tufts</a>. 
+            This spring, I'm studying in the Maths, Computer Science, History, and Philosophy departments at <a className="text-black hover:text-gray-300" href="https://tcd.ie/">Trinity College Dublin <span>🇮🇪</span></a>.
+
             
             <Markdown>{DATA.summary}</Markdown>
           </div>
@@ -129,7 +128,8 @@ export default function Page() {
                         alt={education.school}
                         className={cn(
                           "size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-white dark:bg-white flex-none",
-                          education.logoUrl.includes("tuftsLogo")
+                          education.logoUrl.includes("tuftsLogo") ||
+                            education.logoUrl.includes("trinity")
                             ? "object-contain p-1"
                             : "object-cover"
                         )}
@@ -149,7 +149,9 @@ export default function Page() {
                   </div>
                   <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
                     <span>
-                      {education.start} - {education.end}
+                      {education.end
+                        ? `${education.start} - ${education.end}`
+                        : education.start}
                     </span>
                   </div>
                 </Link>
@@ -175,11 +177,11 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="projects">
+      {/* <section id="projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <ProjectsSection />
         </BlurFade>
-      </section>
+      </section> */}
       {/* <section id="hackathons">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
           <HackathonsSection />

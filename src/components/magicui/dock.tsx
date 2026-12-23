@@ -3,6 +3,10 @@
 import { cn } from "@/lib/utils";
 import { motion, type MotionValue, useMotionValue, useSpring, useTransform } from "motion/react";
 import { createContext, useContext, useRef, type ReactNode } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
+import { type HTMLMotionProps } from "motion/react";
+
+type DockIconElementProps = DockIconProps & Omit<HTMLMotionProps<"div">, "ref">;
 
 interface DockProps {
   className?: string;
@@ -47,45 +51,59 @@ const Dock = ({ className, children, magnification = DEFAULT_MAGNIFICATION, dist
   );
 };
 
-const DockIcon = ({ className, children }: DockIconProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const context = useContext(DockContext);
+const DockIcon = forwardRef<HTMLDivElement, DockIconElementProps>(
+  ({ className, children, ...props }, forwardedRef) => {
+    const ref = useRef<HTMLDivElement | null>(null);
+    const context = useContext(DockContext);
 
-  if (!context) {
-    throw new Error("DockIcon must be used within a Dock component");
-  }
+    if (!context) {
+      throw new Error("DockIcon must be used within a Dock component");
+    }
 
-  const { mouseX, magnification, distance } = context;
+    const { mouseX, magnification, distance } = context;
 
-  const distanceCalc = useTransform(mouseX, (val: number) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-    return val - bounds.x - bounds.width / 2;
-  });
+    const distanceCalc = useTransform(mouseX, (val: number) => {
+      const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+      return val - bounds.x - bounds.width / 2;
+    });
 
-  const containerSize = useSpring(
-    useTransform(distanceCalc, [-distance, 0, distance], [BASE_SIZE, magnification, BASE_SIZE]),
-    SPRING
-  );
-  const iconSize = useSpring(
-    useTransform(distanceCalc, [-distance, 0, distance], [BASE_ICON_SIZE, magnification * ICON_SIZE_RATIO, BASE_ICON_SIZE]),
-    SPRING
-  );
+    const containerSize = useSpring(
+      useTransform(distanceCalc, [-distance, 0, distance], [BASE_SIZE, magnification, BASE_SIZE]),
+      SPRING
+    );
+    const iconSize = useSpring(
+      useTransform(distanceCalc, [-distance, 0, distance], [BASE_ICON_SIZE, magnification * ICON_SIZE_RATIO, BASE_ICON_SIZE]),
+      SPRING
+    );
 
-  return (
-    <motion.div
-      ref={ref}
-      style={{ width: containerSize, height: containerSize }}
-      className={cn("relative flex aspect-square items-center justify-center rounded-full shrink-0", className)}
-    >
+    const setRefs = (node: HTMLDivElement | null) => {
+      ref.current = node;
+      if (typeof forwardedRef === "function") {
+        forwardedRef(node);
+      } else if (forwardedRef) {
+        forwardedRef.current = node;
+      }
+    };
+
+    return (
       <motion.div
-        style={{ width: iconSize, height: iconSize }}
-        className="flex items-center justify-center"
+        {...props}
+        ref={setRefs}
+        style={{ width: containerSize, height: containerSize }}
+        className={cn("relative flex aspect-square items-center justify-center rounded-full shrink-0", className)}
       >
-        {children}
+        <motion.div
+          style={{ width: iconSize, height: iconSize }}
+          className="flex items-center justify-center"
+        >
+          {children}
+        </motion.div>
       </motion.div>
-    </motion.div>
-  );
-};
+    );
+  }
+);
+
+DockIcon.displayName = "DockIcon";
 
 export { Dock, DockIcon };
 export type { DockProps, DockIconProps };

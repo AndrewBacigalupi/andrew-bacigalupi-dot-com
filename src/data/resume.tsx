@@ -42,7 +42,7 @@ export const DATA = {
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/resume.pdf", icon: FileUser, label: "Resume" },
-    { href: "/thoughts", icon: NotebookIcon, label: "Blog" }
+    { href: "/writing", icon: NotebookIcon, label: "Writing" }
   ],
   contact: {
     email: "andrew.bacigalupi@gmail.com",
@@ -140,6 +140,15 @@ export const DATA = {
   ],
   education: [
     {
+      school: "Trinity College Dublin",
+      href: "https://tcd.ie/",
+      degree:
+        "Studying in the Maths, Computer Science, History, and Philosophy departments",
+      logoUrl: "/trinity.jpg",
+      start: "Spring 2027",
+      end: "",
+    },
+    {
       school: "Tufts University",
       href: "https://www.tufts.edu/",
       degree:
@@ -160,7 +169,7 @@ export const DATA = {
   projects: [
     {
       title: "Iterly",
-      href: "https://iterly-learn.com",
+      href: "https://.com",
       dates: "June 2025 – Present",
       active: true,
       description:
