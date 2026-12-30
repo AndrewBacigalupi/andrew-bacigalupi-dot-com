@@ -87,7 +87,7 @@ export const DATA = {
       start: "May 2026",
       end: "Present", 
       description: 
-      "Contributed to the information software layer of an automated greenhouse system designed to make food production more efficient and sustainable in terms of time, space, cost, and water usage. Implemented backend infrastructure using Python/SQLAlchemy to spatially model greenhouse components. \n \n Developed a visualization tool that converts spatial greenhouse data into an interactive 3D model using Blender."
+      "Databases, greenhouses, and crossword puzzles."
     },
     {
       company: "Tufts University – CS Department",
@@ -99,7 +99,7 @@ export const DATA = {
       start: "January 2025",
       end: "Present",
       description:
-        "TA for CS10: CSProgramming Fundamentals (Spring 2025) and CS15: Data Structures (Spring 2026–Present). Provide constructive feedback on weekly homework, labs, and projects. Grade assignments and exams, and lead weekly office hours fostering collaborative learning and problem-solving skills.",
+        "TA for CS10: Programming Fundamentals (Spring 2025) and CS15: Data Structures (Spring 2026–Present).",
     },
     {
       company: "Tufts JumboCode",
@@ -123,7 +123,7 @@ export const DATA = {
       start: "June 2025",
       end: "August 2025",
       description:
-        "Led classrooms of kids ages 6–14 in programming, robotics engineering, chess, and computer skills. Collaborated with fellow counselors and management to deliver fun, engaging, and safe camp experiences.",
+        "Led classrooms of kids ages 6–14 in programming, robotics engineering, chess, and computer skills.",
     },
     {
       company: "Securian Financial",
@@ -134,8 +134,7 @@ export const DATA = {
       logoUrl: "/securian.png",
       start: "March 2023",
       end: "May 2023",
-      description:
-        "Prepared audits by scheduling check-ins and revised quarterly report documents. Collaborated with analysts to brainstorm improvements to risk models and data analysis processes.",
+      description: "",
     },
   ],
   education: [
@@ -146,7 +145,7 @@ export const DATA = {
         "Studying in the Maths, Computer Science, History, and Philosophy departments",
       logoUrl: "/trinity.jpg",
       start: "Spring 2027",
-      end: "",
+      end: ""
     },
     {
       school: "Tufts University",
@@ -159,7 +158,7 @@ export const DATA = {
     },
     {
       school: "Highland Park Senior High School",
-      href: "",
+      href: "https://highlandsr.spps.org/",
       degree: "Full International Baccalaureate Diploma",
       logoUrl: "/HPLogo.png",
       start: "2020",

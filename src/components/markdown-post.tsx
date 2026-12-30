@@ -31,20 +31,20 @@ const components: Components = {
   ol: ({ node, ...props }) => <ol className="list-decimal pl-6 mb-6 space-y-2" {...props} />,
   li: ({ node, ...props }) => <li className="text-lg leading-relaxed" {...props} />,
   a: ({ node, ...props }) => (
-    <a className="text-blue-600 dark:text-blue-400 hover:underline" {...props} />
+    <a className="underline underline-offset-4 decoration-foreground/30 hover:decoration-foreground" {...props} />
   ),
   blockquote: ({ node, ...props }) => (
     <blockquote
-      className="border-l-4 border-gray-300 dark:border-gray-700 pl-4 italic my-6 text-gray-700 dark:text-gray-300"
+      className="border-l-4 border-border pl-4 italic my-6 text-muted-foreground"
       {...props}
     />
   ),
-  hr: () => <hr className="my-10 border-gray-300 dark:border-gray-700" />,
+  hr: () => <hr className="my-10 border-border" />,
   pre: ({ node, ...props }) => (
-    <pre className="bg-gray-100 dark:bg-gray-800 rounded p-4 my-6 overflow-x-auto text-sm" {...props} />
+    <pre className="bg-muted rounded p-4 my-6 overflow-x-auto text-sm" {...props} />
   ),
   code: ({ node, className, ...props }) => (
-    <code className={className ?? "bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono"} {...props} />
+    <code className={className ?? "bg-muted px-1.5 py-0.5 rounded text-sm font-mono"} {...props} />
   ),
   table: ({ node, ...props }) => (
     <div className="overflow-x-auto my-8">
@@ -52,10 +52,10 @@ const components: Components = {
     </div>
   ),
   th: ({ node, ...props }) => (
-    <th className="border-b-2 border-gray-900 dark:border-gray-100 py-2 px-3 text-left font-bold" {...props} />
+    <th className="border-b-2 border-foreground py-2 px-3 text-left font-bold" {...props} />
   ),
   td: ({ node, ...props }) => (
-    <td className="border-b border-gray-300 dark:border-gray-700 py-2 px-3" {...props} />
+    <td className="border-b border-border py-2 px-3" {...props} />
   ),
 };
 

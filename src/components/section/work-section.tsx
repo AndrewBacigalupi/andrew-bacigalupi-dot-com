@@ -25,7 +25,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
       src={src}
       alt={alt}
       className={cn(
-        "size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-white dark:bg-white flex-none",
+        "size-8 md:size-10 border rounded-full shadow ring-2 ring-border bg-card flex-none",
         src.includes("tuftsLogo")
           ? "object-contain p-1"
           : "object-cover"
@@ -54,17 +54,14 @@ export default function WorkSection() {
                     <span className="relative inline-flex items-center w-3.5 h-3.5">
                       <ChevronRight
                         className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                          "translate-x-0 opacity-0",
-                          "group-hover:translate-x-1 group-hover:opacity-100",
-                          "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0"
+                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2",
+                          "invisible group-hover:visible group-data-[state=open]:invisible"
                         )}
                       />
                       <ChevronDown
                         className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                          "opacity-0 rotate-0",
-                          "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180"
+                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2",
+                          "invisible group-data-[state=open]:visible"
                         )}
                       />
                     </span>
